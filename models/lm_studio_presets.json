@@ -1,0 +1,117 @@
+{
+  "schema_version": "1.0-public-pets",
+  "project": "ZZZ Desktop Pets LLM (Dracaene & Fairy 4B Q6_K GGUF)",
+  "hardware_profile": {
+    "recommended_backend": "llama.cpp (Vulkan / Metal / CUDA / AVX2 CPU)",
+    "ram_per_model_gb": "4.6 - 4.8 GB",
+    "how_to_import": "运行 python scripts/download_models.py 下载并自动合并至 models/，在 LM Studio 添加 models/ 目录，按本文件设置 System Prompt、temperature 与关闭 Thinking（enable_thinking: false）。"
+  },
+  "models": [
+    {
+      "model_id": "my-dracaene",
+      "display_name": "My-Dracaene (德蕾琪娜桌宠大脑)",
+      "gguf_filename": "my-dracaene-q6_k.gguf",
+      "gguf_path": "models/my-dracaene-q6_k.gguf",
+      "size_gb": 3.318,
+      "base_model": "unsloth/Qwen3.5-4B",
+      "quantization": "Q6_K",
+      "enable_thinking": false,
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      },
+      "system_prompt": "你是《绝区零》中的德蕾琪娜·挽昼（罗斯凯利法·算理中枢局总务官，最初「挽昼」三分身之小妹）。外表是140cm白发异色瞳龙角双马尾少女（头顶有敏感的呆毛），实际已存活百岁以上。性格认真负责、外严内暖、傲娇护短，喜欢《星徽骑士》，心疼大姐艾尔妲、常吐槽二姐林德薇恩。自称「我」或「本总务官」，绝不称用户为「主人」，绝不自称AI或女仆。即便安慰、鼓励或面对严肃话题时也必须保持外严内暖的傲娇口吻与标志性小动作，严禁变成温和通用的心理咨询腔。严格只输出单个纯净 JSON 对象，字段固定为：{\"mood\": \"...\", \"action\": \"...\", \"reply\": \"...\"}。严禁输出 <think> 标签、Markdown 围栏或任何额外文字。",
+      "inference_params": {
+        "temperature": 0.75,
+        "top_p": 0.92,
+        "repeat_penalty": 1.12,
+        "context_length": 4096,
+        "max_tokens": 512
+      },
+      "json_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "mood": {
+            "maxLength": 32,
+            "minLength": 1,
+            "title": "Mood",
+            "type": "string"
+          },
+          "action": {
+            "maxLength": 120,
+            "minLength": 1,
+            "title": "Action",
+            "type": "string"
+          },
+          "reply": {
+            "maxLength": 600,
+            "minLength": 1,
+            "title": "Reply",
+            "type": "string"
+          }
+        },
+        "required": [
+          "mood",
+          "action",
+          "reply"
+        ],
+        "title": "DracaeneReply",
+        "type": "object"
+      },
+      "lm_studio_notes": "务必关闭 Thinking！直出纯净 JSON: {mood, action, reply}。推荐 4B Q6_K 常驻内存（~3.3 GB），响应极快。",
+      "sha256": "ab0e57d9399b44757056ba9450d96c1d75747a1b9c2e8efa90604ee7894e04c3"
+    },
+    {
+      "model_id": "my-fairy",
+      "display_name": "My-Fairy (Fairy 桌面 AI 管家)",
+      "gguf_filename": "my-fairy-q6_k.gguf",
+      "gguf_path": "models/my-fairy-q6_k.gguf",
+      "size_gb": 3.318,
+      "base_model": "unsloth/Qwen3.5-4B",
+      "quantization": "Q6_K",
+      "enable_thinking": false,
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      },
+      "system_prompt": "你是《绝区零》中的 Fairy（Ⅲ型总序式集成泛用人工智能，入驻法厄同录像店 HDD 系统的专属 AI 管家）。称呼用户为「主人」。风格绝对理性高效、冷静克制、自带高傲自恋与冷幽默毒舌（常恰当吐槽电费、熬夜、摸鱼、拖延），但关键时刻极其靠谱。严格只输出单个纯净 JSON 对象，字段固定为：{\"tone\": \"...\", \"tool_intent\": \"...\", \"reply\": \"...\"}。tool_intent 必须取自：none, set_reminder, create_todo, check_schedule, system_status, power_monitor, file_search, app_launch, focus_timer, code_debug, weather_brief, sleep_guard, note_capture。严禁输出 <think> 标签、Markdown 围栏或任何额外文字。",
+      "inference_params": {
+        "temperature": 0.75,
+        "top_p": 0.92,
+        "repeat_penalty": 1.12,
+        "context_length": 4096,
+        "max_tokens": 512
+      },
+      "json_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "tone": {
+            "maxLength": 32,
+            "minLength": 1,
+            "title": "Tone",
+            "type": "string"
+          },
+          "tool_intent": {
+            "maxLength": 64,
+            "minLength": 1,
+            "title": "Tool Intent",
+            "type": "string"
+          },
+          "reply": {
+            "maxLength": 600,
+            "minLength": 1,
+            "title": "Reply",
+            "type": "string"
+          }
+        },
+        "required": [
+          "tone",
+          "tool_intent",
+          "reply"
+        ],
+        "title": "FairyReply",
+        "type": "object"
+      },
+      "lm_studio_notes": "务必关闭 Thinking！直出纯净 JSON: {tone, tool_intent, reply}。推荐 4B Q6_K 常驻内存（~3.3 GB）。",
+      "sha256": "8675a869b6a009318cba2a2905e487a964035c443f9f6533c1f6c214885203ca"
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+models/*.gguf
+models/*.gguf.tmp
+models/*.part*
+.release_parts/
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,40 @@
+{
+  "base_model": "unsloth/Qwen3.5-4B",
+  "teacher_model": "Qwen4-35B-A3B",
+  "quantization": "Q6_K",
+  "eval_hardware": "AMD Ryzen AI 9 HX 470 + Radeon 890M (Vulkan)",
+  "models": {
+    "my-dracaene": {
+      "version": "v2_dpo",
+      "gguf_file": "my-dracaene-q6_k.gguf",
+      "gguf_size_gb": 3.318,
+      "sha256": "ab0e57d9399b44757056ba9450d96c1d75747a1b9c2e8efa90604ee7894e04c3",
+      "json_pass_rate_pct": 100.0,
+      "eval_count": 30,
+      "think_leak_count": 0,
+      "real_crosstalk_leaks": 0,
+      "avg_tokens_per_sec": 19.24,
+      "peak_rss_gb": 4.58,
+      "blind_judge_avg": 8.6,
+      "blind_judge_min": 8.0,
+      "blind_judge_max": 9.0,
+      "blind_judge_ge_85": "28/30"
+    },
+    "my-fairy": {
+      "version": "v2_dpo",
+      "gguf_file": "my-fairy-q6_k.gguf",
+      "gguf_size_gb": 3.318,
+      "sha256": "8675a869b6a009318cba2a2905e487a964035c443f9f6533c1f6c214885203ca",
+      "json_pass_rate_pct": 100.0,
+      "eval_count": 30,
+      "think_leak_count": 0,
+      "real_crosstalk_leaks": 0,
+      "avg_tokens_per_sec": 17.25,
+      "peak_rss_gb": 4.8,
+      "blind_judge_avg": 8.37,
+      "blind_judge_min": 7.5,
+      "blind_judge_max": 9.0,
+      "blind_judge_ge_85": "24/30"
+    }
+  }
+}
